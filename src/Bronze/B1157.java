@@ -1,49 +1,44 @@
 package Bronze;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.util.Arrays;
+import java.io.*;
+import java.util.*;
 
 public class B1157 {
     public static StringBuilder sb = new StringBuilder();
     public static void main(String[] args) throws Exception {
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        char[] s = in.readLine().toUpperCase().toCharArray();
+        // System.out.println(s);
+        
+        char array[] = new char['Z' + 1];
 
-        String split = in.readLine();
-//        String[] split = in.readLine().split("");
-        int[] array = new int[123];
-        Arrays.fill(array,0);
-//        for (int i = 0; i < split.length; i++) {
-//            array[Character.toLowerCase(split[i].charAt(0))] += 1;
-//        }
-//        for (String s : split) {
-//            array[Character.toLowerCase(s.charAt(0))] += 1;
-//        }
-
-        for (int i = 0; i < split.length(); i++) {
-            array[Character.toLowerCase(split.charAt(i))] += 1;
+        for (int i = 0; i < s.length; i++)
+        {
+        	array[s[i]]++;
         }
-
-        int max = Integer.MIN_VALUE;
-        for (int i = 97; i <= 122; i++) {
-            if (max < array[i]) {
-                max = array[i];
-            }
+        char max = 0; // 가장 많이 나온 글자 
+        int maxCount = -1; // 가장 많이 나온 글자의 횟수 
+        boolean check = false;
+        
+        for (int i = 0; i < 'Z' + 1; i++) { // array[] 순
+        	if (array[i] > maxCount) {
+        		max = (char)(i);
+//        		System.out.println(max);
+        		maxCount = array[i];
+        		check = false;
+        	} else if (array[i] == maxCount && array[i] != 0) {
+        		check = true;
+        	} else if (array[i] < maxCount) {
+        		continue;
+        	}
+        
         }
-        int flag = 0;
-        int index = -1;
-        for (int i = 97; i <= 122; i++) {
-            if (array[i] == max) {
-                if (flag == 0) {
-                    flag = 1;
-                    index = i;
-                } else {
-                    System.out.println("?");
-                    return;
-                }
-            }
+        
+        if (check == true) {
+        	sb.append("?");
+        } else {
+        	sb.append(max);
         }
-        System.out.println(Character.toUpperCase((char)index));
-
+        System.out.println(sb);
     }
 }
