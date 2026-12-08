@@ -1,17 +1,24 @@
 package Bronze;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
+import java.io.*;
+import java.util.*;
 
 public class B9086 {
     public static StringBuilder sb = new StringBuilder();
     public static void main(String[] args) throws Exception {
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
-        int T = Integer.parseInt(in.readLine());
-        for (int i = 0; i <T; i++) {
-            String a = in.readLine();
-            System.out.println(a.charAt(0) + "" + a.charAt(a.length()-1));
-            System.out.printf("%c%c", a.charAt(0), a.charAt(a.length()-1));
+        StringTokenizer st = new StringTokenizer(in.readLine());
+        
+        int T = Integer.parseInt(st.nextToken());
+        String[] s = new String[T];
+
+        for (int i = 0; i < T; i++) {
+            st = new StringTokenizer(in.readLine());
+
+        	s[i] = st.nextToken();
+            sb.append(s[i].charAt(0)).append(s[i].charAt(s[i].length() - 1)).append("\n");
+
         }
+        System.out.println(sb);
     }
 }
