@@ -1,15 +1,19 @@
 package Bronze;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
+import java.io.*;
+import java.util.*;
 
 public class B27866 {
     public static StringBuilder sb = new StringBuilder();
     public static void main(String[] args) throws Exception {
-        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
-        String string = in.readLine();
-        int n = Integer.parseInt(in.readLine());
-
-        System.out.println(string.charAt(n-1));
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        
+        String array = st.nextToken();
+        st = new StringTokenizer(br.readLine());
+        
+        int index = Integer.parseInt(st.nextToken()) - 1;
+        
+        System.out.println(array.charAt(index));
     }
 }
