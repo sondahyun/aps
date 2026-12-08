@@ -1,34 +1,38 @@
 package Bronze;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
+import java.io.*;
+import java.util.*;
 
 public class B1546 {
     public static StringBuilder sb = new StringBuilder();
     public static void main(String[] args) throws Exception {
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
-
-        int n = Integer.parseInt(in.readLine());
-        double[] array = new double[n];
-        String[] split = in.readLine().split(" ");
+        
+        StringTokenizer st = new StringTokenizer(in.readLine());
+        
+        int N = Integer.parseInt(st.nextToken());
+        int M = 0;
         int max = Integer.MIN_VALUE;
-        int index = -1;
-        Double sum = 0.0;
-        for (int i = 0; i < n; i++) {
-            int num = Integer.parseInt(split[i]);
-            if (num > max) {
-                max = num;
-                index = i;
-            }
+        st = new StringTokenizer(in.readLine());
+        double[] array = new double[N];
+        for (int i = 0; i < N; i++) {
+        	int a = Integer.parseInt(st.nextToken());
+        	if (max < a) {
+        		max = a;
+        	}
+        	array[i] = a;
         }
-        for (int i = 0; i < n; i++) {
-            array[i] = Double.parseDouble(split[i])/max*100;
+//        sb.append(max).append("\n");
+        
+        double sum = 0;
+        
+        for (int i = 0; i < N; i++) {
+        	array[i] = (array[i] / max) * 100;
+        	sum += array[i];
+//        	sb.append(array[i]).append(" ");
         }
-        for (int i = 0; i < n; i++) {
-            sum += array[i];
-        }
-        System.out.println(sum/n);
-
-
+        double average = sum / N;
+        sb.append(average).append(" ");
+        System.out.println(sb);
     }
 }
