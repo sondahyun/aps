@@ -1,19 +1,26 @@
 package Bronze;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
+import java.io.*;
+import java.util.*;
 
 public class B1152 {
     public static StringBuilder sb = new StringBuilder();
     public static void main(String[] args) throws Exception {
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
-
-        String split = in.readLine().trim(); // 공백 제거
-        if (split.isEmpty()) {
-            System.out.println(0);
-        } else {
-            String[] line = split.split(" ");
-            System.out.println(line.length);
+        StringTokenizer st = new StringTokenizer(in.readLine());
+        int a = 0;
+        
+        while(st.hasMoreTokens() ) {
+        	st.nextToken();
+        	a++;
         }
+        
+        sb.append(a);
+        
+//        String[] SArray = S.split(" ");
+//        sb.append(SArray.length);
+        
+        System.out.println(a);
+       
     }
 }
