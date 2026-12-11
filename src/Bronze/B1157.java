@@ -20,7 +20,7 @@ public class B1157 {
         int maxCount = -1; // 가장 많이 나온 글자의 횟수 
         boolean check = false;
         
-        for (int i = 0; i < 'Z' + 1; i++) { // array[] 순
+        for (int i = 'A'; i < 'Z' + 1; i++) { // array[] 순
         	if (array[i] > maxCount) {
         		max = (char)(i);
 //        		System.out.println(max);
